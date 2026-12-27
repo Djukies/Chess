@@ -255,41 +255,38 @@ bool isThreeFoldRepetition(Board* board) {
 
 bool tryMove(Board* board, uint8_t oldPos, uint8_t newPos) {
     Move move = getMove(oldPos, newPos, board->movesMap);
-    if (move != 0) {
-        if ((move & flagMask) >> 12 >= 4) {
-            std::cout << "PROMOTING" << std::endl;
-        }
-        makeMove(board, move);
-        board->zobristKey = computeHash(board);
-        if (isThreeFoldRepetition(board)) {
-            std::cout << "REPETIZING" << std::endl;
-        }
-        board->history.push_back(board->zobristKey);
-        board->movesVector = calculateLegalMoves(board);
-        board->movesMap = moveVectorToMap(board->movesVector);
-        if (board->fullMoves-board->firstMadMove > board->madeMoves.size()) {
-            board->madeMoves.push_back(move);
-            /*if (board->whiteToMove && board->algorithmWhite) {
+    if (move == 0) return false; // If the move doesn't exist
+    
+    makeMove(board, move);
+    board->zobristKey = computeHash(board);
+    if (isThreeFoldRepetition(board)) {
+        std::cout << "REPETIZING" << std::endl;
+    }
+    board->history.push_back(board->zobristKey);
+    board->movesVector = calculateLegalMoves(board);
+    board->movesMap = moveVectorToMap(board->movesVector);
+
+    if (board->fullMoves-board->firstMadMove > board->madeMoves.size()) {
+        board->madeMoves.push_back(move);
+        /*if (board->whiteToMove && board->algorithmWhite) {
                 this->letAlgoMakeMove();
             } else if ((!board->whiteToMove) && board->algorithmBlack) {
                 this->letAlgoMakeMove();
             }*/
-            return true;
-        }
+        return true;
+    }
 
-        if (move != board->madeMoves[board->fullMoves - board->firstMadMove - 1]) {
-            uint size = board->madeMoves.size();
-            for (int i = board->fullMoves - board->firstMadMove - 1; i < size; i++) {
-                board->madeMoves.pop_back();
-            }
-            board->madeMoves.push_back(move);
+    if (move != board->madeMoves[board->fullMoves - board->firstMadMove - 1]) {
+        uint size = board->madeMoves.size();
+        for (int i = board->fullMoves - board->firstMadMove - 1; i < size; i++) {
+            board->madeMoves.pop_back();
         }
-        /*if (board->whiteToMove && board->algorithmWhite) {
+        board->madeMoves.push_back(move);
+    }
+    /*if (board->whiteToMove && board->algorithmWhite) {
             this->letAlgoMakeMove();
         } else if ((!board->whiteToMove) && board->algorithmBlack) {
             this->letAlgoMakeMove();
         }*/
-        return true;
-    }
-    return false;
+    return true;
 }

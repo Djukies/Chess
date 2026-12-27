@@ -8,21 +8,24 @@
 #include "../GameMenuRenderer/GameMenuRenderer.h"
 #include "../BitboardMenuRenderer/BitboardMenuRenderer.h"
 #include "../SettingsMenuRenderer/SettingsMenuRenderer.h"
+#include "../ConsoleRenderer/ConsoleRenderer.h"
 
 enum Menu {
     GAME_MENU,
     BITBOARD_MENU,
     SETTINGS_MENU,
+    CONSOLE_MENU,
     MenuCount,
 };
 
 class MenuRenderer {
     private:
-    const std::string menusText = "Game;Bitboard;Settings";
+    const std::string menusText = "Game;Bitboard;Settings;Console";
 
-    GameMenuRenderer* gameMenuRenderer = new GameMenuRenderer();
-    BitboardMenuRenderer* bitboardMenuRenderer = new BitboardMenuRenderer();
-    SettingsMenuRenderer* settingsMenuRenderer = new SettingsMenuRenderer();
+    GameMenuRenderer* gameMenuRenderer;
+    BitboardMenuRenderer* bitboardMenuRenderer;
+    SettingsMenuRenderer* settingsMenuRenderer;
+    ConsoleRenderer* consoleRenderer;
 
     Vector2 position;
     Vector2 size;
@@ -32,11 +35,16 @@ class MenuRenderer {
     Rectangle panelView;
 
     void drawMenuTopBar();
+    void renderCurrentMenu();
 
+    Vector2 getCurrentMenuPosition();
+    Vector2 getCurrentMenuSize();
 
     public:
     MenuRenderer(Vector2 position, Vector2 size);
     ~MenuRenderer();
+
+
 
     void renderMenu();
 };

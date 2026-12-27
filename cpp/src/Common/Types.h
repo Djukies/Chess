@@ -35,6 +35,18 @@ enum Flag {
     PromoteToBishopFlag,
 };
 
+enum GameEndings {
+    InProgress,
+    Checkmate,
+    Resignation,
+    TimeOut,
+    Stalemate,
+    InsufficientMaterial,
+    FiftyMoveRule,
+    Repetition,
+    Agreement
+};
+
 const Move startSquareMask = 0b0000000000111111;
 const Move targetSquareMask = 0b0000111111000000;
 const Move flagMask = 0b1111000000000000;
@@ -110,6 +122,9 @@ struct Board {
     integer enPassantSquare = 0; // First bit says if enPassant is possible
     int halfMoves = 0;
     int fullMoves = 0;
+    bool isGameFinished = false;
+    GameEndings gameResult = InProgress;
+
     bool checkMate = false;
     bool checkMateWhite = false;
     bool staleMate = false;

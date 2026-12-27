@@ -1,5 +1,5 @@
-//
-// Created by aron on 11/23/26.
-//
-
 #include "GameMenuRenderer.h"
+
+GameMenuRenderer::GameMenuRenderer(Vector2 position, Vector2 size) : position(position), size(size) {
+
+}
