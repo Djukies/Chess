@@ -247,7 +247,7 @@ bool isThreeFoldRepetition(Board* board) {
     for (uint64_t hash : board->history) {
         if (hash == board->zobristKey)
             ++count;
-        if (count >= 2)
+        if (count >= 3)
             return true;
     }
     return false;
@@ -257,14 +257,29 @@ bool tryMove(Board* board, uint8_t oldPos, uint8_t newPos) {
     Move move = getMove(oldPos, newPos, board->movesMap);
     if (move == 0) return false; // If the move doesn't exist
     
-    makeMove(board, move);
-    board->zobristKey = computeHash(board);
+    makeMove(board, move); // play the move
+
+    board->zobristKey = computeHash(board); // Generate hash key of new position
+    board->history.push_back(board->zobristKey); // And push to the history
+
     if (isThreeFoldRepetition(board)) {
+        board->isGameFinished = true;
+        board->gameResult = Repetition;
+
         std::cout << "REPETIZING" << std::endl;
     }
-    board->history.push_back(board->zobristKey);
+
     board->movesVector = calculateLegalMoves(board);
     board->movesMap = moveVectorToMap(board->movesVector);
+
+    if (board->movesVector.empty()) {
+        board->isGameFinished = true;
+        if (board->inCheck == true) {
+            board->gameResult = Checkmate;
+        } else {
+            board->gameResult = Stalemate;
+        }
+    }
 
     if (board->fullMoves-board->firstMadMove > board->madeMoves.size()) {
         board->madeMoves.push_back(move);

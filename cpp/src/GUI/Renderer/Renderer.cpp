@@ -5,7 +5,7 @@
 
 Renderer::Renderer(Board* board, GameLogic* gameLogic, UCI* uci) : board(board), gameLogic(gameLogic), uci(uci) {
     gameRenderer = new GameRenderer(board, {0, 0}, {720, 720});
-    menuRenderer = new MenuRenderer({720, 0}, {(float)GetScreenWidth()-720, 720});
+    menuRenderer = new MenuRenderer({720, 0}, {(float)GetScreenWidth()-720, 720}, board);
 
     SetTextureFilter(basicFont.texture, TEXTURE_FILTER_BILINEAR);
     BitboardEntry whitepieces = {"White Pieces", false, &board->whitePieces};

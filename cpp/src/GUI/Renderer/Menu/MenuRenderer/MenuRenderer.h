@@ -40,8 +40,10 @@ class MenuRenderer {
     Vector2 getCurrentMenuPosition();
     Vector2 getCurrentMenuSize();
 
+    Board* board;
+
     public:
-    MenuRenderer(Vector2 position, Vector2 size);
+    MenuRenderer(Vector2 position, Vector2 size, Board* board);
     ~MenuRenderer();
 
 

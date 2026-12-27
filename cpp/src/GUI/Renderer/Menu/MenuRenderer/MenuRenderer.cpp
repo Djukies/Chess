@@ -5,8 +5,8 @@
 #include "raygui.h"
 
 
-MenuRenderer::MenuRenderer(Vector2 position, Vector2 size) : position(position), size(size) {
-    gameMenuRenderer = new GameMenuRenderer({position.x, position.y + 45 + 2}, {size.x-1-2/*-12*/, size.y-45-2-2 /*-12*/});
+MenuRenderer::MenuRenderer(Vector2 position, Vector2 size, Board* board) : position(position), size(size), board(board) {
+    gameMenuRenderer = new GameMenuRenderer({position.x, position.y + 45 + 2}, {size.x-1-2/*-12*/, size.y-45-2-2 /*-12*/}, board);
     bitboardMenuRenderer = new BitboardMenuRenderer({position.x, position.y + 45 + 2}, {size.x-1-2/*-12*/, size.y-45-2-2 /*-12*/});
     settingsMenuRenderer = new SettingsMenuRenderer({position.x, position.y + 45 + 2}, {size.x-1-2/*-12*/, size.y-45-2-2 /*-12*/});
     consoleRenderer = new ConsoleRenderer({position.x, position.y + 45 + 2}, {size.x-1-2/*-12*/, size.y-45-2-2 /*-12*/});
@@ -49,7 +49,7 @@ Vector2 MenuRenderer::getCurrentMenuSize() {
 void MenuRenderer::renderCurrentMenu() {
     switch (menuActive) {
         case GAME_MENU:
-            //gameMenuRenderer->render();
+            gameMenuRenderer->render();
             break;
         case BITBOARD_MENU:
             // bitboardMenuRenderer.render();
