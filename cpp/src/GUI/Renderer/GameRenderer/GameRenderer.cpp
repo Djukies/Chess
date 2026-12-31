@@ -35,7 +35,7 @@ void GameRenderer::renderBoard() {
 void GameRenderer::drawSquares() const {
     for (int x = 0; x < 8; x++) {
         for (int y = 0; y < 8; y++) {
-            DrawRectangle(position.x + x*squareSize, position.y + y*squareSize, squareSize, squareSize, (x+y)%2 == 0 ? BLACKCOLOR : WHITECOLOR);
+            DrawRectangle(position.x + x*squareSize, position.y + y*squareSize, squareSize, squareSize, (x+y)%2 == 0 ? WHITECOLOR : BLACKCOLOR);
         }
     }
 }

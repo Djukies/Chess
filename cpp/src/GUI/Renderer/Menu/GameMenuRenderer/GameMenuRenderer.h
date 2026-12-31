@@ -6,11 +6,12 @@
 #define CHESS_GAMEMENURENDERER_H
 #include "raylib.h"
 #include "Common/Board/Board.h"
+#include "GUI/GameLogic/GameLogic.h"
 
 
 class GameMenuRenderer {
     public:
-    GameMenuRenderer(Vector2 position, Vector2 size, Board* board);
+    GameMenuRenderer(Vector2 position, Vector2 size, Board* board, GameLogic* gameLogic);
 
     void render();
 
@@ -18,6 +19,10 @@ class GameMenuRenderer {
     Vector2 size;
 private:
     Board* board;
+    GameLogic* gameLogic;
+    void renderGameState();
+    void renderOpenRandomPositionButton();
+    std::string generateGameEndingText();
 };
 
 

@@ -1,3 +1,6 @@
 [submodule "cpp/libs/raygui"]
 	path = cpp/libs/raygui
 	url = https://github.com/raysan5/raygui
+[submodule "cpp/libs/json"]
+	path = cpp/libs/json
+	url = https://github.com/nlohmann/json.git

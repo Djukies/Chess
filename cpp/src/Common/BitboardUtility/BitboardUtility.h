@@ -67,4 +67,19 @@ inline bool getPieceColor(Board* board, integer square) {
     return false;
 }
 
+inline int countSetBits(bitboard n) {
+    int count = 0;
+
+    // Runs till n becomes 0
+    while (n) {
+
+        // Turn off/reset the rightmost set bit
+        n &= (n - 1);
+
+        // Increment the count of set bits
+        count++;
+    }
+    return count;
+}
+
 #endif //CHESS_BITBOARDUTILITY_H

@@ -5,7 +5,7 @@
 
 Renderer::Renderer(Board* board, GameLogic* gameLogic, UCI* uci) : board(board), gameLogic(gameLogic), uci(uci) {
     gameRenderer = new GameRenderer(board, {0, 0}, {720, 720});
-    menuRenderer = new MenuRenderer({720, 0}, {(float)GetScreenWidth()-720, 720}, board);
+    menuRenderer = new MenuRenderer({720, 0}, {(float)GetScreenWidth()-720, 720}, board, gameLogic);
 
     SetTextureFilter(basicFont.texture, TEXTURE_FILTER_BILINEAR);
     BitboardEntry whitepieces = {"White Pieces", false, &board->whitePieces};
@@ -34,44 +34,7 @@ void Renderer::render() {
 
 
     this->checkInput();
-    /*
-    //this->drawBoard();
-    this->drawFEN();
-    this->drawMenu();
-    //this->drawBitboardMenu();
-    /*if (pieceActive) {
-        this->drawMoves();
-        DrawRectangleV(intToVector2ScreenPos(activePiece, squareSize), {(float)squareSize, (float)squareSize}, ACTIVEPIECECOLOR);
-    }#1#
-    //this->drawPieces();
 
-
-    bitboard colorpiecesToDraw = 0ULL;
-    for (int i = 0; i < 2; i++) {
-        if (bitboards.at(i).visualised) {
-            colorpiecesToDraw |= *bitboards.at(i).board;
-        }
-    }
-    bitboard piecesToDraw = 0ULL;
-    for (int i = 2; i < 8; i++) {
-        if (bitboards.at(i).visualised) {
-            piecesToDraw |= *bitboards.at(i).board;
-        }
-    }
-    bitboard attackSquares = 0ULL;
-    if (bitboards.at(8).visualised) {
-        attackSquares = *bitboards.at(8).board;
-    }
-    bitboard movesToDraw = 0ULL;
-    for (int i = 9; i < 16; i++) {
-        if (bitboards.at(i).visualised) {
-            movesToDraw |= *bitboards.at(i).board;
-        }
-    }
-    if ((colorpiecesToDraw & piecesToDraw) | attackSquares | movesToDraw != 0) {
-        this->drawBitBoard((colorpiecesToDraw & piecesToDraw) | attackSquares | movesToDraw);
-    }
-    */
 
     menuRenderer->renderMenu();
     gameRenderer->renderBoard(); // Render all board aspects (squares + pieces + moves etc.)

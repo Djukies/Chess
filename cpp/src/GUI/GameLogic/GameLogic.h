@@ -2,32 +2,28 @@
 #define CHESS_GAMELOGIC_H
 
 #include "../../Common/Types.h"
-#include "../../Common/Board/Board.h"
 #include "../../Common/Board/Zobrist.h"
-#include <map>
-#include <vector>
-#include <cmath>
+
 #include <chrono>
+#include <fstream>
+#include <iostream>
+#include <nlohmann/json.hpp>  // Single-header nlohmann/json
+#include <string>
 
-#include "../../Engine/Algorithm/Algorithm.h"
-#include "../../Engine/Algorithm/Stockfish/Stockfish.h"
-#include "../../Common/MoveGeneration/MoveGeneration.h"
-
-
-
+using json = nlohmann::json;
 
 class GameLogic {
 private:
-    //Board* board;
+    std::string jsonl_path = "../Assets/filtered_positions.jsonl";
+    bool getFenAtIndex(size_t target_index, std::string& out_fen);
 
-
-
-
+    Board* board;
 public:
     explicit GameLogic(Board* board);
     void undoMoves(Board* board);
     bool algoWhiteStockfish = false;
     bool algoBlackStockfish = false;
+    void openRandomPosition();
     //void letAlgoMakeMove(Board* board);
     //void letAlgoStockfishMakeMove(Board* board);
 };

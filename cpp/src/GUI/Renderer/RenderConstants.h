@@ -5,8 +5,8 @@
 
 constexpr float TEXTURE_SIZE = 256;
 
-constexpr Color BLACKCOLOR = Color(230, 187, 149, 255);
-constexpr Color WHITECOLOR = Color(133, 78, 33, 255);
+constexpr Color WHITECOLOR = Color(230, 187, 149, 255);
+constexpr Color BLACKCOLOR = Color(133, 78, 33, 255);
 constexpr Color MOVECOLOR = Color(138, 138, 138, 138);
 constexpr Color ACTIVEPIECECOLOR = Color(250, 216, 62, 100);
 

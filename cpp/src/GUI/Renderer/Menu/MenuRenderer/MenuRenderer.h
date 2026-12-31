@@ -9,6 +9,7 @@
 #include "../BitboardMenuRenderer/BitboardMenuRenderer.h"
 #include "../SettingsMenuRenderer/SettingsMenuRenderer.h"
 #include "../ConsoleRenderer/ConsoleRenderer.h"
+#include "GUI/GameLogic/GameLogic.h"
 
 enum Menu {
     GAME_MENU,
@@ -41,9 +42,10 @@ class MenuRenderer {
     Vector2 getCurrentMenuSize();
 
     Board* board;
+    GameLogic* gameLogic;
 
     public:
-    MenuRenderer(Vector2 position, Vector2 size, Board* board);
+    MenuRenderer(Vector2 position, Vector2 size, Board* board, GameLogic* game_logic);
     ~MenuRenderer();
 
 

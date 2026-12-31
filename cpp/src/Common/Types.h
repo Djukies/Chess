@@ -47,6 +47,12 @@ enum GameEndings {
     Agreement
 };
 
+enum Team {
+    Draw,
+    White,
+    Black,
+};
+
 const Move startSquareMask = 0b0000000000111111;
 const Move targetSquareMask = 0b0000111111000000;
 const Move flagMask = 0b1111000000000000;
@@ -124,6 +130,7 @@ struct Board {
     int fullMoves = 0;
     bool isGameFinished = false;
     GameEndings gameResult = InProgress;
+    Team winner = Draw;
 
     bool checkMate = false;
     bool checkMateWhite = false;

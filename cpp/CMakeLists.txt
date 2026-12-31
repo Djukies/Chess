@@ -11,7 +11,8 @@ add_compile_options(-g -O0 -Wall -Wextra -Wpedantic)
 # Raylib (GUI only) and RayGUI
 # ==========================================
 add_subdirectory(libs/raylib)
-include_directories(libs/raylib/src libs/raygui/src)
+add_subdirectory(libs/json)
+include_directories(libs/raylib/src libs/raygui/src libs/json/include)
 
 # ==========================================
 # Helper: collect source files recursively
@@ -61,5 +62,5 @@ target_include_directories(chess_gui PUBLIC
         src/
 )
 
-target_link_libraries(chess_gui raylib)
+target_link_libraries(chess_gui raylib nlohmann_json::nlohmann_json)
 target_compile_definitions(chess_gui PRIVATE GUI_BUILD=1)

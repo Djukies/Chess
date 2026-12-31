@@ -28,7 +28,7 @@ int main() {
     SetWindowMinSize(300, 300);
 
     // Set up the Board
-    std::string FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";//rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
+    std::string FEN = "knn/8/8/8/8/8/8/KN w - - 0 1";//rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1
     Board* board = loadBoardFromFEN(FEN);
     board->algorithmWhite = true;
     board->algorithmBlack = true;

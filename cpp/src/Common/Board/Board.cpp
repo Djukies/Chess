@@ -253,6 +253,27 @@ bool isThreeFoldRepetition(Board* board) {
     return false;
 }
 
+bool isInsufficientMaterial(Board* board) {
+    if (!board->queens == 0) return false; // With a queen or rook on the board checkmate is always possible
+    if (!board->rooks == 0) return false;
+    if (!board->pawns == 0) return false; // Pawns can promote to a queen or a rook
+    if (board->bishops == 0 && board->knights == 0) return true; // King vs King
+    if (countSetBits((board->bishops | board->knights) & board->whitePieces) <= 1 &&
+        countSetBits((board->bishops | board->knights) & board->blackPieces) <= 1) {
+        return true; // King + minor piece vs king + minor piece
+    }
+    if (countSetBits(board->knights & board->whitePieces) <= 2 &&
+        ((board->bishops | board->knights) & board->blackPieces) == 0) {
+        return true; // White King + two knights vs king
+    }
+    if (countSetBits(board->knights & board->blackPieces) <= 2 &&
+        ((board->bishops | board->knights) & board->whitePieces) == 0) {
+        return true; // Black King + two knights vs king
+    }
+    // TODO: timeout vs insufficient material
+    return false;
+}
+
 bool tryMove(Board* board, uint8_t oldPos, uint8_t newPos) {
     Move move = getMove(oldPos, newPos, board->movesMap);
     if (move == 0) return false; // If the move doesn't exist
@@ -265,29 +286,29 @@ bool tryMove(Board* board, uint8_t oldPos, uint8_t newPos) {
     if (isThreeFoldRepetition(board)) {
         board->isGameFinished = true;
         board->gameResult = Repetition;
-
-        std::cout << "REPETIZING" << std::endl;
     }
 
     board->movesVector = calculateLegalMoves(board);
     board->movesMap = moveVectorToMap(board->movesVector);
 
-    if (board->movesVector.empty()) {
+    if (board->movesVector.empty()) { // No more possible moves -> checkmate or stalemate
         board->isGameFinished = true;
         if (board->inCheck == true) {
             board->gameResult = Checkmate;
+            if (board->whiteToMove) board->winner = Black;
+            else board->winner = White;
         } else {
             board->gameResult = Stalemate;
         }
     }
 
+    if (isInsufficientMaterial(board)) {
+        board->isGameFinished = true;
+        board->gameResult = InsufficientMaterial;
+    }
+
     if (board->fullMoves-board->firstMadMove > board->madeMoves.size()) {
         board->madeMoves.push_back(move);
-        /*if (board->whiteToMove && board->algorithmWhite) {
-                this->letAlgoMakeMove();
-            } else if ((!board->whiteToMove) && board->algorithmBlack) {
-                this->letAlgoMakeMove();
-            }*/
         return true;
     }
 
@@ -298,10 +319,6 @@ bool tryMove(Board* board, uint8_t oldPos, uint8_t newPos) {
         }
         board->madeMoves.push_back(move);
     }
-    /*if (board->whiteToMove && board->algorithmWhite) {
-            this->letAlgoMakeMove();
-        } else if ((!board->whiteToMove) && board->algorithmBlack) {
-            this->letAlgoMakeMove();
-        }*/
+
     return true;
 }
